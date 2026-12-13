@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}管理后台{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="admin-head">
+    <h2 class="section-title">管理后台</h2>
+    <a class="btn btn-sm" href="{{ url_for('admin_logout') }}">退出登录</a>
+  </div>
+
+  <h3>➕ 新增非遗条目</h3>
+  <form action="{{ url_for('admin_add') }}" method="post" class="admin-form">
+    <input name="name" placeholder="名称" required>
+    <input name="region" placeholder="地区">
+    <input name="category" placeholder="类别/级别">
+    <textarea name="history" rows="2" placeholder="历史渊源"></textarea>
+    <textarea name="craft" rows="2" placeholder="工艺流程"></textarea>
+    <textarea name="pattern" rows="2" placeholder="纹样特色"></textarea>
+    <input name="image" placeholder="图片链接（可选）">
+    <button class="btn" type="submit">添加</button>
+  </form>
+
+  <h3>📋 已有条目（可编辑 / 删除）</h3>
+  {% for item in items %}
+  <div class="admin-item">
+    <h4>{{ item['name'] }} <small>👍 {{ item['likes'] }}</small></h4>
+    <form action="{{ url_for('admin_edit', hid=item['id']) }}" method="post" class="admin-form">
+      <input name="name" value="{{ item['name'] }}" required>
+      <input name="region" value="{{ item['region'] }}">
+      <input name="category" value="{{ item['category'] }}">
+      <textarea name="history" rows="2">{{ item['history'] }}</textarea>
+      <textarea name="craft" rows="2">{{ item['craft'] }}</textarea>
+      <textarea name="pattern" rows="2">{{ item['pattern'] }}</textarea>
+      <input name="image" value="{{ item['image'] }}">
+      <div class="card-actions">
+        <button class="btn btn-sm" type="submit">保存修改</button>
+      </div>
+    </form>
+    <form action="{{ url_for('admin_delete', hid=item['id']) }}" method="post" class="inline"
+          onsubmit="return confirm('确定删除该条目？')">
+      <button class="btn btn-sm btn-danger" type="submit">删除条目</button>
+    </form>
+  </div>
+  {% endfor %}
+
+  <h3>💬 留言管理</h3>
+  {% for m in msgs %}
+  <div class="msg-item">
+    <div class="msg-head"><strong>{{ m['nickname'] }}</strong><span class="time">{{ m['created_at'] }}</span></div>
+    <p>{{ m['content'] }}</p>
+    <form action="{{ url_for('admin_msg_delete', mid=m['id']) }}" method="post" class="inline"
+          onsubmit="return confirm('删除该留言？')">
+      <button class="btn btn-sm btn-danger" type="submit">删除留言</button>
+    </form>
+  </div>
+  {% else %}
+  <p class="empty">暂无留言。</p>
+  {% endfor %}
+</section>
+{% endblock %}
