@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ item['name'] }} · 云南非遗手作数字科普平台{% endblock %}
+{% block content %}
+{% if item %}
+<article class="detail">
+  <a href="{{ url_for('index') }}" class="back">← 返回首页</a>
+  <h1>{{ item['name'] }}</h1>
+  <p class="region">📍 {{ item['region'] }}</p>
+  <p class="cat">{{ item['category'] }}</p>
+
+  <div class="detail-block">
+    <h3>📜 历史渊源</h3>
+    <p>{{ item['history'] }}</p>
+  </div>
+  <div class="detail-block">
+    <h3>🧶 工艺流程</h3>
+    <p>{{ item['craft'] }}</p>
+  </div>
+  <div class="detail-block">
+    <h3>🌸 纹样特色</h3>
+    <p>{{ item['pattern'] }}</p>
+  </div>
+
+  <div class="card-actions">
+    <form action="{{ url_for('like', hid=item['id']) }}" method="post" class="inline">
+      <button class="btn btn-like" type="submit">👍 点赞（当前 {{ item['likes'] }}）</button>
+    </form>
+  </div>
+</article>
+{% else %}
+<p class="empty">未找到该非遗条目。</p>
+{% endif %}
+{% endblock %}
