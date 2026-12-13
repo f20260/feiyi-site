@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}管理员登录{% endblock %}
+{% block content %}
+<section class="section login-box">
+  <h2 class="section-title">管理员登录</h2>
+  <form action="{{ url_for('admin') }}" method="post" class="msg-form">
+    <input type="password" name="password" placeholder="请输入管理员口令" required>
+    <button class="btn" type="submit">登录</button>
+  </form>
+</section>
+{% endblock %}
