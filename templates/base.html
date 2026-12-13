@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}云南非遗手作数字科普平台{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="{{ url_for('index') }}" class="logo">🧵 云南非遗手作数字科普平台</a>
+      <nav>
+        <a href="{{ url_for('index') }}">首页</a>
+        <a href="{{ url_for('index') }}#heritage">非遗名录</a>
+        <a href="{{ url_for('index') }}#board">留言板</a>
+        <a href="{{ url_for('admin') }}">管理后台</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for m in messages %}<p>⚠️ {{ m }}</p>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>《人工智能通识》课程综合设计 · 云南非遗手作数字科普平台 · 仅供教学演示</p>
+    </div>
+  </footer>
+</body>
+</html>
